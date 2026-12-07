@@ -1,238 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aetheris | Cross-Stream Elite Learning</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Attractive Premium Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background: radial-gradient(circle at top center, #1e1b4b 0%, #09090b 65%, #000000 100%);
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
-
-        .font-brand {
-            font-family: 'Cinzel', serif;
-        }
-
-        .font-greeting {
-            font-family: 'Playfair Display', serif;
-        }
-
-        /* Glowing Gold & Celestial Gradient Text */
-        .gold-shimmer {
-            background: linear-gradient(90deg, #fde68a, #f59e0b, #fef08a, #d97706);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shimmer 4s linear infinite;
-        }
-
-        @keyframes shimmer {
-            0% { background-position: 0% center; }
-            100% { background-position: 200% center; }
-        }
-
-        /* 3D Card Tilt & Mobile Tap Effect */
-        .card-3d-wrapper {
-            perspective: 1000px;
-        }
-
-        .card-3d {
-            transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.25s ease;
-            transform-style: preserve-3d;
-            background: rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        /* Mobile Active Tap Effect */
-        .card-3d:active {
-            transform: scale(0.96) rotateX(6deg) rotateY(-4deg);
-            box-shadow: 0 20px 40px rgba(245, 158, 11, 0.25);
-            border-color: rgba(251, 191, 36, 0.6);
-        }
-
-        /* Floating Sun & Moon Ambient Glow */
-        .celestial-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            z-index: -1;
-            opacity: 0.45;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHERIS // Cinematic Experience</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: #050508;
+      color: #ffffff;
+      overflow-x: hidden;
+      margin: 0;
+    }
+    .serif-italic {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+    .cinematic-hero {
+      background: linear-gradient(to bottom, rgba(10, 14, 28, 0.35), rgba(5, 5, 10, 0.88)),
+                  url('https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+      min-height: 100vh;
+      width: 100vw;
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    @keyframes jetFlyAcross {
+      0% {
+        transform: translateX(-110vw) translateY(35px) rotate(-6deg) scale(0.75);
+        opacity: 0;
+      }
+      12% { opacity: 1; }
+      55% {
+        transform: translateX(5vw) translateY(-10px) rotate(-1deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(115vw) translateY(-45px) rotate(3deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+    @keyframes revealTagline {
+      0%, 15% {
+        clip-path: inset(0 100% 0 0);
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      55%, 100% {
+        clip-path: inset(0 0% 0 0);
+        opacity: 1;
+        transform: translateY(0px);
+      }
+    }
+    @keyframes trailGlow {
+      0%, 100% { opacity: 0.5; transform: scaleX(0.95); }
+      50% { opacity: 1; transform: scaleX(1.05); }
+    }
+    .animate-jet {
+      animation: jetFlyAcross 6.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-tagline {
+      animation: revealTagline 6.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .engine-trail {
+      background: linear-gradient(90deg, transparent 0%, rgba(251, 191, 36, 0.25) 45%, rgba(255, 255, 255, 0.9) 100%);
+      filter: blur(4px);
+      animation: trailGlow 1.5s infinite ease-in-out;
+    }
+    .btn-glow {
+      background: rgba(255, 255, 255, 0.95);
+      color: #050508;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.45);
+      transition: all 0.3s ease;
+    }
+    .btn-glow:hover {
+      background: #ffffff;
+      box-shadow: 0 0 38px rgba(251, 191, 36, 0.7);
+      transform: scale(1.04);
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-black">
+<body class="selection:bg-amber-300 selection:text-black">
 
-    <!-- Ambient Background Orbs -->
-    <div class="celestial-orb bg-amber-500 w-72 h-72 top-10 -left-20"></div>
-    <div class="celestial-orb bg-indigo-600 w-80 h-80 top-40 -right-20"></div>
+  <section class="cinematic-hero flex flex-col justify-between px-5 md:px-16 py-6 relative">
+    <header class="flex items-center justify-between w-full max-w-7xl mx-auto z-30">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+        <span class="text-lg md:text-xl font-extrabold tracking-[0.25em] uppercase text-white">AETHERIS</span>
+      </div>
 
-    <!-- Navbar -->
-    <nav class="w-full py-5 px-6 md:px-12 flex justify-between items-center border-b border-white/10 backdrop-blur-md sticky top-0 z-50">
-        <div class="flex items-center gap-2">
-            <span class="text-2xl md:text-3xl font-brand font-extrabold tracking-widest gold-shimmer">AETHERIS</span>
-        </div>
-        <a href="#streams" class="px-5 py-2 rounded-full text-sm font-semibold bg-white/10 hover:bg-amber-400 hover:text-black transition-all duration-300 border border-white/15">
-            Explore Streams
-        </a>
-    </nav>
+      <nav class="hidden md:flex items-center gap-8 glass-nav px-8 py-2.5 rounded-full text-xs font-medium tracking-widest uppercase text-white/85">
+        <a href="#" class="hover:text-amber-300 transition">Cinematic</a>
+        <a href="#" class="hover:text-amber-300 transition">Horizon</a>
+        <a href="#" class="hover:text-amber-300 transition">Skyline</a>
+        <a href="#" class="hover:text-amber-300 transition">Gallery</a>
+      </nav>
 
-    <!-- Hero Section with Signature Greeting -->
-    <header class="max-w-5xl mx-auto px-6 pt-14 pb-16 text-center">
-        <!-- Signature Greeting Badge -->
-        <div class="inline-block mb-8 px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500/10 via-purple-500/10 to-indigo-500/10 border border-amber-400/30 shadow-[0_0_30px_rgba(251,191,36,0.15)]">
-            <p class="font-greeting italic text-lg md:text-2xl gold-shimmer tracking-wide">
-                “The sun is shine, moon is rise, I wish to happy everyone in our life.”
-            </p>
-        </div>
-
-        <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-tight mb-6">
-            Break Stream Boundaries. <br>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-white to-amber-200">
-                Design Your Own Education.
-            </span>
-        </h1>
-
-        <p class="text-slate-300 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-            Studying <span class="text-amber-300 font-semibold">Biology</span> in school but want to master <span class="text-indigo-300 font-semibold">Business Studies</span>? At <strong class="text-white">Aetheris</strong>, mix and match subjects across Science, Commerce, and Humanities without limits.
-        </p>
-
-        <div class="flex flex-wrap justify-center gap-4">
-            <a href="#builder" class="px-8 py-4 rounded-xl font-bold bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-lg shadow-amber-500/25 hover:scale-105 active:scale-95 transition-transform">
-                Build Your Custom Combo
-            </a>
-            <a href="#streams" class="px-8 py-4 rounded-xl font-semibold bg-white/5 hover:bg-white/10 border border-white/15 transition-all">
-                View All Subjects
-            </a>
-        </div>
+      <button onclick="replayFlyby()" class="glass-nav px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase text-amber-200 hover:bg-white/15 transition flex items-center gap-1.5 cursor-pointer">
+        <span>✈️</span> Replay Flyby
+      </button>
     </header>
 
-    <!-- 3D Interactive Stream Mixing Section -->
-    <section id="streams" class="max-w-6xl mx-auto px-6 py-12">
-        <div class="text-center mb-12">
-            <h2 class="text-2xl md:text-4xl font-brand font-bold mb-3">Freedom to Blend Streams</h2>
-            <p class="text-slate-400 text-sm md:text-base">Tap or hover on any card to experience interactive 3D depth</p>
+    <div class="relative w-full max-w-6xl mx-auto my-auto py-8 flex flex-col items-center justify-center z-20">
+      <div id="jet-wrapper" class="w-full flex items-center justify-center pointer-events-none mb-2 animate-jet">
+        <div class="flex items-center">
+          <div class="w-40 md:w-80 h-1.5 rounded-full engine-trail -mr-4"></div>
+          <svg class="w-24 h-12 md:w-36 md:h-16 text-white drop-shadow-[0_10px_25px_rgba(251,191,36,0.75)]" viewBox="0 0 240 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 54L65 44L175 34C202 32 226 39 235 46C225 53 200 57 170 57L55 59L15 54Z" fill="url(#jetBody)"/>
+            <path d="M22 53L8 16L36 16L62 45L22 53Z" fill="url(#jetWing)"/>
+            <path d="M98 51L66 80L94 80L142 52L98 51Z" fill="url(#jetWing)"/>
+            <path d="M186 38C198 38 210 41 216 44L185 45L186 38Z" fill="#0F172A"/>
+            <circle cx="52" cy="52" r="5" fill="#FBBF24"/>
+            <defs>
+              <linearGradient id="jetBody" x1="15" y1="45" x2="235" y2="45" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#CBD5E1"/>
+                <stop offset="0.5" stop-color="#FFFFFF"/>
+                <stop offset="1" stop-color="#FEF3C7"/>
+              </linearGradient>
+              <linearGradient id="jetWing" x1="10" y1="20" x2="130" y2="80" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#94A3B8"/>
+                <stop offset="1" stop-color="#F8FAFC"/>
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
+      </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Card 1: Science -->
-            <div class="card-3d-wrapper">
-                <div class="card-3d tilt-card rounded-2xl p-7 h-full flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-2xl mb-5">
-                            🧬
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Science Core</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                            Biology, Physics, Chemistry & Computer Science—pair your lab knowledge with real-world entrepreneurship.
-                        </p>
-                    </div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">+ Mix with Commerce or Arts</span>
-                </div>
-            </div>
-
-            <!-- Card 2: Commerce -->
-            <div class="card-3d-wrapper">
-                <div class="card-3d tilt-card rounded-2xl p-7 h-full flex flex-col justify-between border-amber-400/30">
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-2xl mb-5">
-                            📈
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Commerce & Business</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                            Business Studies, Economics, Finance & Marketing—open to every student regardless of their primary school stream.
-                        </p>
-                    </div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">+ Popular Add-On Stream</span>
-                </div>
-            </div>
-
-            <!-- Card 3: Humanities -->
-            <div class="card-3d-wrapper">
-                <div class="card-3d tilt-card rounded-2xl p-7 h-full flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-2xl mb-5">
-                            🏛️
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Humanities & Design</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                            Psychology, Political Science, History & Creative Arts—understand human behavior alongside technical skills.
-                        </p>
-                    </div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-purple-400">+ Mix with Science or Business</span>
-                </div>
-            </div>
+      <div id="tagline-wrapper" class="animate-tagline text-center px-4">
+        <div class="glass-nav inline-block px-6 py-3.5 md:px-10 md:py-5 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.65)] border border-amber-200/30">
+          <p class="text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase text-amber-300 mb-1.5">
+            ✨ Signature Horizon Message
+          </p>
+          <h2 class="serif-italic text-xl sm:text-2xl md:text-4xl font-semibold text-white drop-shadow-lg leading-snug">
+            “The sun is shine, moon is rise, I wish to happy everyone in our life.”
+          </h2>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <!-- Interactive Combo Preview Box -->
-    <section id="builder" class="max-w-4xl mx-auto px-6 py-16">
-        <div class="card-3d rounded-3xl p-8 md:p-10 text-center border border-white/15">
-            <h3 class="text-2xl md:text-3xl font-bold mb-3">Try a Multi-Stream Combination</h3>
-            <p class="text-slate-400 text-sm mb-6">Click a combo below to see how Aetheris works for you:</p>
-            
-            <div class="flex flex-wrap justify-center gap-3 mb-6">
-                <button onclick="showCombo('Biology + Business Studies = Biotech Startup Founder 🚀')" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-black text-sm font-medium transition">
-                    🧬 Biology + 📈 Business Studies
-                </button>
-                <button onclick="showCombo('Physics + Psychology = Human-Centered AI Designer 🧠')" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-black text-sm font-medium transition">
-                    ⚛️ Physics + 🏛️ Psychology
-                </button>
-                <button onclick="showCombo('Accounts + Computer Science = FinTech Innovator 💳')" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-black text-sm font-medium transition">
-                    📊 Accounts + 💻 Computer Science
-                </button>
-            </div>
-
-            <div id="combo-result" class="py-4 px-6 rounded-xl bg-black/50 border border-amber-400/30 text-amber-300 font-semibold text-base md:text-lg">
-                🧬 Biology + 📈 Business Studies = Biotech Startup Founder 🚀
-            </div>
+    <div class="w-full max-w-7xl mx-auto z-20 flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-widest text-amber-300 uppercase mb-2">
+          <span>⭐ CINEMATIC EDITION</span>
+          <span>•</span>
+          <span>ULTRA 4K SKYLINE</span>
         </div>
-    </section>
+        <h1 class="text-3xl md:text-6xl font-extrabold tracking-tight uppercase leading-none text-white drop-shadow-2xl">
+          Step Through.<br>Work <span class="serif-italic lowercase text-amber-200 font-normal">smarter.</span>
+        </h1>
+      </div>
 
-    <!-- Footer -->
-    <footer class="border-t border-white/10 py-8 px-6 text-center text-slate-400 text-sm">
-        <p class="font-brand text-white tracking-widest mb-2">AETHERIS</p>
-        <p class="font-greeting italic text-amber-200/80 mb-3">“The sun is shine, moon is rise, I wish to happy everyone in our life.”</p>
-        <p>© 2026 Aetheris Learning. Built without limits.</p>
+      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+        <button onclick="replayFlyby()" class="btn-glow px-7 py-3 rounded-full text-xs font-bold tracking-widest uppercase flex items-center gap-2 cursor-pointer">
+          <span>▶</span> Launch Jet Again
+        </button>
+      </div>
+    </div>
+
+    <footer class="w-full max-w-7xl mx-auto flex items-center justify-between text-[11px] text-white/50 z-20 pt-3 border-t border-white/10">
+      <p>© 2026 Aetheris Studio • Crafted with Vision</p>
+      <p class="hidden sm:block text-amber-200/70">The sun is shine, moon is rise</p>
     </footer>
+  </section>
 
-    <!-- 3D Tilt & Interactive Script -->
-    <script>
-        function showCombo(text) {
-            const box = document.getElementById('combo-result');
-            box.style.opacity = '0';
-            setTimeout(() => {
-                box.innerText = text;
-                box.style.opacity = '1';
-            }, 150);
-        }
-
-        // Smooth 3D Hover Tilt for Desktop & Touch Move for Mobile
-        document.querySelectorAll('.tilt-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const rotateX = ((y - centerY) / centerY) * -10;
-                const rotateY = ((x - centerX) / centerX) * 10;
-
-                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
-            });
-
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
-            });
-        });
-    </script>
+  <script>
+    function replayFlyby() {
+      const jet = document.getElementById('jet-wrapper');
+      const tagline = document.getElementById('tagline-wrapper');
+      jet.classList.remove('animate-jet');
+      tagline.classList.remove('animate-tagline');
+      void jet.offsetWidth;
+      void tagline.offsetWidth;
+      jet.classList.add('animate-jet');
+      tagline.classList.add('animate-tagline');
+    }
+  </script>
 </body>
-  </html>
+</html>
